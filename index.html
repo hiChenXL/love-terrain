@@ -1,0 +1,1573 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#F7F4EF">
+<title>爱之地貌 · Love Terrain｜一份关系地形测绘</title>
+<meta name="description" content="27 道题，测绘你在亲密关系里是哪块地形。基于成人依恋理论与关系行为学，共 12 种地貌。">
+<meta property="og:title" content="爱之地貌 · Love Terrain">
+<meta property="og:description" content="一份关于「你在关系里是哪块地形」的测绘。27 题，6 分钟，12 种地貌。">
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%2048%2048%27%3E%3Crect%20width%3D%2748%27%20height%3D%2748%27%20fill%3D%27%23F7F4EF%27%2F%3E%3Cpath%20d%3D%27M24%206.5C34.5%203.8%2043.2%2013.6%2041.9%2024.2C40.6%2034.8%2033.4%2041.4%2023.9%2040.5C14.2%2039.6%206.1%2032.9%207.6%2023.2C8.8%2014.2%2015%208.9%2024%206.5Z%27%20stroke%3D%27%23A0714F%27%20stroke-width%3D%272.6%27%20fill%3D%27none%27%2F%3E%3Cpath%20d%3D%27M24%2015.2C30%2013.7%2034.6%2019.1%2033.5%2024.5C32.4%2030.2%2028%2033.8%2022.9%2032.9C18%2032%2014.4%2027.5%2015.6%2022.5C16.6%2017.9%2019.8%2015.6%2024%2015.2Z%27%20stroke%3D%27%236B6E70%27%20stroke-width%3D%271.6%27%20fill%3D%27none%27%2F%3E%3Ccircle%20cx%3D%2724%27%20cy%3D%2724%27%20r%3D%274.6%27%20fill%3D%27%23B4553A%27%2F%3E%3C%2Fsvg%3E">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --paper:#F7F4EF;
+  --ink:#16181A;
+  --ochre:#A0714F;
+  --iron:#6B6E70;
+  --moss:#6E7A5E;
+  --clay:#B4553A;
+  --line:rgba(22,24,26,.16);
+  --line2:rgba(22,24,26,.07);
+  --mute:rgba(22,24,26,.52);
+  --dim:rgba(22,24,26,.34);
+  --serif:'Songti SC','STSong','Noto Serif CJK SC','Source Han Serif SC',Georgia,'Times New Roman',serif;
+  --sans:'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Source Han Sans SC','Microsoft YaHei',system-ui,-apple-system,sans-serif;
+}
+html,body{background:var(--paper);color:var(--ink);font-family:var(--sans);-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+body{line-height:1.8;font-size:15px;overflow-x:hidden}
+button{font-family:inherit;color:inherit;background:none;border:none;cursor:pointer;-webkit-tap-highlight-color:transparent}
+img{display:block;max-width:100%}
+::selection{background:var(--ink);color:var(--paper)}
+
+.wrap{max-width:780px;margin:0 auto;padding:0 30px}
+.view{display:none;min-height:100vh}
+.view.on{display:block;animation:fadeIn .45s ease both}
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+
+.tag{font-size:10px;letter-spacing:.28em;text-transform:uppercase;color:var(--dim);font-family:var(--sans)}
+.rule{height:1px;background:var(--line);border:0}
+
+/* ---------- INTRO ---------- */
+#intro{position:relative;overflow:hidden;display:none}
+#intro.on{display:flex;flex-direction:column}
+.icontour{position:absolute;right:-200px;top:-170px;width:560px;height:560px;pointer-events:none;opacity:.42;z-index:0}
+.icontour2{position:absolute;left:-250px;bottom:-330px;width:520px;height:520px;pointer-events:none;opacity:.2;z-index:0}
+.introInner{position:relative;z-index:1;flex:1;display:flex;flex-direction:column;justify-content:center;max-width:780px;margin:0 auto;padding:64px 30px 40px;width:100%}
+.itop{display:flex;justify-content:space-between;align-items:flex-end;padding-bottom:14px;border-bottom:1px solid var(--line);margin-bottom:clamp(48px,9vh,110px)}
+.itop .l{display:flex;gap:18px;flex-wrap:wrap}
+.ititle{font-family:var(--serif);font-size:clamp(44px,10vw,74px);line-height:1.06;letter-spacing:.06em;font-weight:500;margin-bottom:26px}
+.isub{font-size:15px;color:var(--mute);letter-spacing:.02em;max-width:540px;line-height:1.9}
+.isub b{color:var(--ink);font-weight:500}
+.ihrrow{display:flex;align-items:center;gap:16px;margin:clamp(40px,7vh,72px) 0 26px}
+.ihrrow .ln{flex:1;height:1px;background:var(--line)}
+.ihrrow .cr{width:9px;height:9px;position:relative}
+.ihrrow .cr:before,.ihrrow .cr:after{content:'';position:absolute;background:var(--ochre)}
+.ihrrow .cr:before{left:4px;top:0;width:1px;height:9px}
+.ihrrow .cr:after{top:4px;left:0;height:1px;width:9px}
+.imeta{display:flex;gap:26px;flex-wrap:wrap;font-size:12px;color:var(--mute);letter-spacing:.08em;margin-bottom:34px}
+.cta{display:inline-flex;align-items:center;gap:16px;background:var(--ink);color:var(--paper);padding:17px 30px 17px 34px;font-size:14px;letter-spacing:.16em;transition:background .25s}
+.cta:hover{background:var(--clay)}
+#startBtn:disabled{background:transparent;color:var(--dim);border:1px solid var(--line2);cursor:default}
+#startBtn:disabled:hover{background:transparent}
+#startBtn:disabled .ar{opacity:.35}
+.cta .ar{font-size:13px;opacity:.7}
+.ifoot{padding-top:clamp(56px,11vh,110px)}
+
+.picker{margin-bottom:30px}
+.pickHead{font-size:10px;letter-spacing:.2em;color:var(--dim);margin-bottom:14px}
+.pickRow{display:flex;gap:12px;flex-wrap:wrap}
+.pickBtn{border:1px solid var(--line);padding:16px 0;display:flex;flex-direction:column;align-items:center;gap:7px;transition:background .22s,border-color .22s;width:122px}
+.pickBtn:hover{border-color:var(--ink)}
+.pickBtn.on{background:var(--ink);border-color:var(--ink)}
+.pickBtn .po{font-family:var(--serif);font-size:28px;line-height:1.1;color:var(--ink);transition:color .22s}
+.pickBtn.on .po{color:var(--paper)}
+.pickBtn .pl2{font-size:9.5px;letter-spacing:.2em;color:var(--dim);transition:color .22s}
+.pickBtn.on .pl2{color:rgba(247,244,239,.55)}
+.pickNote{font-size:11px;line-height:1.9;color:var(--dim);margin-top:14px;max-width:520px;letter-spacing:.01em}
+.extLabel{font-size:10px;letter-spacing:.22em;color:var(--dim)}
+.extWord{font-family:var(--serif);font-size:30px;letter-spacing:.08em;margin:12px 0 16px;line-height:1.25}
+.extDesc{font-size:14px;line-height:2.05;color:rgba(22,24,26,.8);max-width:620px}
+
+.idisc{font-size:11.5px;color:var(--dim);line-height:1.9;max-width:520px;letter-spacing:.01em}
+.about{margin-top:22px;border-top:1px solid var(--line2);padding-top:16px}
+.about summary{font-size:11px;letter-spacing:.2em;color:var(--dim);cursor:pointer;list-style:none;display:flex;align-items:center;gap:8px}
+.about summary::-webkit-details-marker{display:none}
+.about summary:after{content:'+';font-size:13px}
+.about[open] summary:after{content:'−'}
+.about .abody{font-size:12.5px;color:var(--mute);line-height:2;padding-top:14px;max-width:560px}
+.about .abody p{margin-bottom:10px}
+.about .abody b{color:var(--ink);font-weight:500}
+
+/* ---------- QUIZ ---------- */
+#quiz{padding:0 0 80px}
+.qhead{position:sticky;top:0;z-index:5;background:var(--paper);padding:0}
+.qhead .in{max-width:780px;margin:0 auto;padding:22px 30px 12px;display:flex;justify-content:space-between;align-items:center}
+.back{font-size:11px;letter-spacing:.14em;color:var(--dim);transition:color .2s}
+.back:hover{color:var(--ink)}
+.back.off{visibility:hidden}
+.count{font-family:var(--serif);font-size:12px;letter-spacing:.1em;color:var(--mute)}
+.count b{font-size:19px;color:var(--ink);font-weight:400;letter-spacing:.04em}
+.bar{height:1px;background:var(--line2);position:relative}
+.bar i{position:absolute;left:0;top:0;height:1px;background:var(--ink);transition:width .4s cubic-bezier(.4,0,.2,1)}
+.qbody{max-width:780px;margin:0 auto;padding:clamp(52px,11vh,112px) 30px 0}
+.qmeta{display:flex;align-items:center;gap:12px;margin-bottom:22px}
+.qmeta .sq{width:7px;height:7px;border:1px solid var(--ochre)}
+.qmeta .tx{font-size:10.5px;letter-spacing:.22em;color:var(--ochre)}
+.qtext{font-family:var(--serif);font-weight:400;font-size:clamp(19px,2.6vw,23px);line-height:1.85;letter-spacing:.015em;margin-bottom:clamp(30px,5vh,48px);max-width:640px;white-space:pre-line}
+.opts{list-style:none;border-top:1px solid var(--line2)}
+.opts li{display:flex;gap:18px;align-items:flex-start;padding:20px 14px 20px 4px;border-bottom:1px solid var(--line2);cursor:pointer;transition:background .18s,color .18s;position:relative}
+.opts li .k{font-family:var(--serif);font-size:12px;color:var(--mute);letter-spacing:.1em;padding-top:3px;min-width:15px;transition:color .18s}
+.opts li .t{font-size:14.5px;line-height:1.85;color:rgba(22,24,26,.78);transition:color .18s}
+.opts li:hover{background:rgba(22,24,26,.028)}
+.opts li:hover .t{color:var(--ink)}
+.opts li.multi .k{width:13px;height:13px;min-width:13px;padding-top:0;margin-top:4px;border:1px solid rgba(22,24,26,.3);flex:0 0 13px}
+.opts li.multi.pick .k{background:var(--paper);border-color:var(--paper)}
+.opts li.pick{background:var(--ink)}
+.opts li.pick .t,.opts li.pick .k{color:var(--paper)}
+.scale{margin-top:6px}
+.cells{display:grid;grid-template-columns:repeat(5,1fr);gap:8px}
+.cells button{height:64px;border:1px solid var(--line);display:flex;align-items:center;justify-content:center;font-family:var(--serif);font-size:16px;color:var(--mute);transition:all .18s;background:transparent}
+.cells button:hover{border-color:var(--ink);color:var(--ink)}
+.cells button.pick{background:var(--ink);border-color:var(--ink);color:var(--paper)}
+.ends{display:flex;justify-content:space-between;margin-top:14px;font-size:10.5px;letter-spacing:.1em;color:var(--dim)}
+.hint{font-size:11px;letter-spacing:.06em;color:var(--dim);margin-top:26px}
+.go{margin-top:34px;background:var(--ink);color:var(--paper);padding:15px 28px;font-size:13px;letter-spacing:.16em;transition:background .25s,opacity .25s}
+.go:hover{background:var(--clay)}
+.go[disabled]{opacity:.25;cursor:not-allowed}
+.qbody.fade{opacity:0;transform:translateY(-5px);transition:opacity .2s,transform .2s}
+
+/* ---------- COMPUTING ---------- */
+#computing{display:none;align-items:center;justify-content:center;flex-direction:column;min-height:100vh;padding:40px}
+#computing.on{display:flex}
+.cmpWrap{width:min(420px,84vw);text-align:center}
+.cmpSvg{width:100%;height:120px;position:relative}
+.cmpTxt{font-size:11px;letter-spacing:.26em;color:var(--dim);margin-top:26px}
+
+/* ---------- RESULT ---------- */
+#result{padding:0 0 100px}
+.rhead{max-width:780px;margin:0 auto;padding:26px 30px 0;display:flex;justify-content:space-between;align-items:center}
+.rhead .rt{display:flex;gap:16px;flex-wrap:wrap}
+.rbody{max-width:780px;margin:0 auto;padding:0 30px}
+.hero{display:grid;grid-template-columns:1fr 336px;gap:40px;align-items:start;padding:clamp(38px,7vh,64px) 0 clamp(34px,6vh,52px);border-bottom:1px solid var(--line)}
+.heroL{min-width:0}
+.rno{font-family:var(--serif);font-size:12px;letter-spacing:.24em;color:var(--clay);margin-bottom:14px}
+.rname{font-family:var(--serif);font-size:clamp(38px,7vw,56px);font-weight:500;line-height:1.2;letter-spacing:.05em;margin-bottom:12px}
+.ren{font-size:10.5px;letter-spacing:.3em;text-transform:uppercase;color:var(--dim);margin-bottom:22px}
+.rtag{font-family:var(--serif);font-size:17px;line-height:1.9;color:var(--mute);margin-bottom:26px;max-width:400px}
+.rkeys{display:flex;gap:8px;flex-wrap:wrap}
+.rkeys span{font-size:11px;letter-spacing:.1em;border:1px solid var(--line);padding:5px 12px;color:var(--mute)}
+.rchan{font-size:11px;letter-spacing:.1em;color:var(--dim);margin-top:18px}
+.heroR{position:sticky;top:20px}
+.mapcap{font-size:9.5px;letter-spacing:.2em;color:var(--dim);margin-top:8px;text-align:center}
+
+.mod{padding:clamp(36px,6vh,56px) 0;border-bottom:1px solid var(--line2)}
+.mhead{display:flex;align-items:baseline;gap:16px;margin-bottom:26px}
+.mnum{font-family:var(--serif);font-size:11px;letter-spacing:.16em;color:var(--clay)}
+.mtitle{font-family:var(--serif);font-size:19px;letter-spacing:.08em;font-weight:500}
+.mbody p{font-size:14.5px;line-height:2.1;color:rgba(22,24,26,.8);margin-bottom:18px;max-width:660px}
+.mbody p:last-child{margin-bottom:0}
+
+.scenes{display:grid;gap:0;border-top:1px solid var(--line2)}
+.scene{display:grid;grid-template-columns:96px 1fr;gap:20px;padding:22px 0;border-bottom:1px solid var(--line2);align-items:start}
+.scene .sl{font-size:10.5px;letter-spacing:.16em;color:var(--ochre);padding-top:5px}
+.scene .st{font-size:14px;line-height:1.95;color:rgba(22,24,26,.8)}
+
+.profile{margin-top:6px}
+.prow{display:grid;grid-template-columns:88px 1fr 38px;gap:14px;align-items:center;padding:11px 0}
+.prow .pn{font-size:12px;letter-spacing:.06em;color:var(--mute)}
+.prow .pv{font-family:var(--serif);font-size:13px;text-align:right;color:var(--mute)}
+.prow .pt{height:14px;position:relative}
+.prow .pt .base{position:absolute;left:0;right:0;bottom:0;height:1px;background:var(--line)}
+.prow .pt .fill{position:absolute;left:0;bottom:0;height:2px;background:var(--ink);transition:width 1s cubic-bezier(.2,.7,.3,1)}
+.prow .pt .mid{position:absolute;left:50%;bottom:-3px;width:1px;height:7px;background:rgba(22,24,26,.26)}
+.prow .pt .dot{position:absolute;bottom:-2.5px;width:5px;height:5px;background:var(--clay);transform:translateX(-50%);transition:left 1s cubic-bezier(.2,.7,.3,1)}
+.prow .pm{font-size:11px;color:var(--dim);letter-spacing:.02em;padding-bottom:9px;margin-top:-5px}
+
+.twocol{display:grid;grid-template-columns:1fr 1fr;gap:0}
+.col{padding:0}
+.col:first-child{padding-right:32px;border-right:1px solid var(--line)}
+.col:last-child{padding-left:32px}
+.colh{display:flex;align-items:center;gap:9px;margin-bottom:18px}
+.colh .ch{width:6px;height:6px}
+.colh .ch.a{background:var(--moss)}
+.colh .ch.b{background:var(--clay)}
+.colh .ct{font-size:10.5px;letter-spacing:.22em;color:var(--mute)}
+.litem{display:flex;gap:11px;margin-bottom:14px;font-size:13px;line-height:1.9;color:rgba(22,24,26,.76)}
+.litem .ln{color:var(--dim);font-family:var(--serif);font-size:10px;padding-top:4px}
+
+.blind p{font-size:14px;line-height:2.05;color:rgba(22,24,26,.8);padding-left:18px;border-left:1px solid var(--clay);margin-bottom:20px}
+
+.pair{display:grid;gap:0;border-top:1px solid var(--line2)}
+.prowx{display:grid;grid-template-columns:74px 1fr;gap:20px;padding:20px 0;border-bottom:1px solid var(--line2)}
+.prowx .pl{font-size:10px;letter-spacing:.18em;padding-top:4px}
+.prowx .pl.y{color:var(--moss)}
+.prowx .pl.n{color:var(--clay)}
+.prowx .pc b{font-family:var(--serif);font-weight:500;font-size:15px;letter-spacing:.04em}
+.prowx .pc span{font-size:13px;color:var(--mute);line-height:1.9;display:block;margin-top:4px}
+.pairnote{font-size:10.5px;color:var(--dim);letter-spacing:.03em;margin-top:14px}
+
+.advice{background:var(--ink);color:var(--paper);padding:clamp(30px,5vw,44px) clamp(26px,5vw,46px);margin:clamp(36px,6vh,52px) 0 0}
+.advice .al{font-size:9.5px;letter-spacing:.28em;color:rgba(247,244,239,.4);margin-bottom:18px}
+.advice .at{font-family:var(--serif);font-size:clamp(16px,2.4vw,19px);line-height:1.95;letter-spacing:.02em}
+
+.coord{margin-top:clamp(36px,6vh,56px);padding-top:24px;border-top:1px solid var(--line)}
+.coordGrid{display:grid;grid-template-columns:repeat(2,1fr);gap:0;border:1px solid var(--line);margin-bottom:22px}
+.cg{padding:18px 22px}
+.cg:first-child{border-right:1px solid var(--line)}
+.cg .cl{font-size:9.5px;letter-spacing:.24em;color:var(--dim);margin-bottom:6px}
+.cg .cv{font-family:var(--serif);font-size:28px;letter-spacing:.04em}
+.cg .cv small{font-size:11px;color:var(--dim);letter-spacing:.1em;margin-left:4px}
+.cgnote{font-size:12.5px;color:var(--mute);line-height:1.95;margin-bottom:22px}
+.disc{font-size:11px;color:var(--dim);line-height:2;max-width:640px}
+
+.ract{display:flex;gap:12px;flex-wrap:wrap;margin-top:34px}
+.btn{background:var(--ink);color:var(--paper);padding:14px 24px;font-size:12px;letter-spacing:.14em;transition:background .25s}
+.btn:hover{background:var(--clay)}
+.btn.ghost{background:transparent;color:var(--mute);border:1px solid var(--line)}
+.btn.ghost:hover{background:rgba(22,24,26,.04);color:var(--ink)}
+.cardwrap{margin-top:26px}
+.cardwrap img{width:min(320px,80vw);border:1px solid var(--line);margin-top:16px}
+.cardhint{font-size:11px;color:var(--dim);margin-top:8px}
+
+@media (max-width:760px){
+  .icontour{width:300px;height:300px;right:-150px;top:-120px;opacity:.13}
+  .icontour2{width:260px;height:260px;left:-150px;bottom:-160px;opacity:.09}
+  .wrap,.introInner,.rbody{padding-left:22px;padding-right:22px}
+  .qhead .in{padding:18px 22px 10px}
+  .qbody{padding-left:22px;padding-right:22px}
+  .hero{grid-template-columns:1fr;gap:28px}
+  .heroR{position:static;max-width:100%;margin-top:4px}
+  .heroR svg{max-width:100%;height:auto}
+  .twocol{grid-template-columns:1fr}
+  .col:first-child{padding-right:0;border-right:0;padding-bottom:26px;border-bottom:1px solid var(--line2);margin-bottom:24px}
+  .col:last-child{padding-left:0}
+  .scene{grid-template-columns:1fr;gap:6px}
+  .prowx{grid-template-columns:1fr;gap:6px}
+  .prow{grid-template-columns:76px 1fr 34px;gap:10px}
+  .cells button{height:56px}
+  .coordGrid{grid-template-columns:1fr}
+  .cg:first-child{border-right:0;border-bottom:1px solid var(--line)}
+}
+@media (prefers-reduced-motion:reduce){
+  *{animation:none!important;transition:none!important}
+}
+</style>
+</head>
+<body>
+
+<!-- ========== INTRO ========== -->
+<section id="intro" class="view on">
+  <svg class="icontour" viewBox="0 0 400 400" id="ct1" aria-hidden="true"></svg>
+  <svg class="icontour2" viewBox="0 0 400 400" id="ct2" aria-hidden="true"></svg>
+
+  <div class="introInner">
+    <div class="itop">
+      <div class="l">
+        <span class="tag">Love Terrain</span>
+        <span class="tag">关系地形测绘</span>
+      </div>
+      <span class="tag">No. 00</span>
+    </div>
+
+    <h1 class="ititle">爱之地貌</h1>
+
+    <p class="isub">
+      每一段关系都是一片地形。<br>
+      有人是<b>岬角</b>，有人是<b>断层</b>。<br>
+      这份测绘不告诉你是什么星座，只告诉你<b>你站在哪，以及哪条路会塌</b>。
+    </p>
+
+    <div class="ihrrow"><span class="ln"></span><span class="cr"></span></div>
+
+    <div class="imeta">
+      <span>27 题</span>
+      <span>约 6 分钟</span>
+      <span>12 种地貌</span>
+      <span>全部在本机完成</span>
+    </div>
+
+    <div class="picker" id="picker">
+      <div class="pickHead">你正在相处的那个人</div>
+      <div class="pickRow">
+        <button class="pickBtn" data-v="m"><span class="po">她</span><span class="pl2">她视角</span></button>
+        <button class="pickBtn" data-v="f"><span class="po">他</span><span class="pl2">他视角</span></button>
+      </div>
+      <div class="pickNote">两个版本共用同一套地形模型，但题目里的社会处境不同——同一句话，从不同的人嘴里说出来，重量是不一样的。</div>
+    </div>
+
+    <div>
+      <button class="cta" id="startBtn" disabled><span class="lbl">先选一个</span> <span class="ar">→</span></button>
+    </div>
+
+    <div class="ifoot">
+      <p class="idisc">
+        本测验基于成人依恋理论与关系行为学，属自我探索工具，不构成心理诊断。依恋倾向不是判决，它会随关系经历改变。作答记录只保存在你自己的浏览器里，不会上传。
+      </p>
+      <details class="about">
+        <summary>关于这份测绘</summary>
+        <div class="abody">
+          <p><b>底层</b>｜依恋坐标。用「靠近需求」与「独立需求」两根连续轴代替类型标签，这是成人依恋研究里通行的测量方式，不是把人格切成四个格子。</p>
+          <p><b>中层</b>｜关系行为七读。推进节奏、冲突姿态、修复意愿、边界强度、承诺视野——测的是你在具体情境里会做什么，不是「你浪漫吗」。</p>
+          <p><b>顶层</b>｜十二种地貌。四区带 × 三种亚型，用行为读数做区分，不下绝对判词。</p>
+          <p>结论里会写你的代价和盲区。只夸人的测试没有洞察力。</p>
+        </div>
+      </details>
+    </div>
+  </div>
+</section>
+
+<!-- ========== QUIZ ========== -->
+<section id="quiz" class="view">
+  <div class="qhead">
+    <div class="in">
+      <button class="back off" id="backBtn">← 上一题</button>
+      <div class="count"><b id="curNo">01</b> / 27</div>
+    </div>
+    <div class="bar"><i id="prog" style="width:0%"></i></div>
+  </div>
+  <div class="qbody" id="qbody"></div>
+</section>
+
+<!-- ========== COMPUTING ========== -->
+<section id="computing" class="view">
+  <div class="cmpWrap">
+    <svg class="cmpSvg" viewBox="0 0 400 120" aria-hidden="true">
+      <line x1="30" y1="62" x2="370" y2="62" stroke="rgba(22,24,26,.16)" stroke-width="1"/>
+      <circle id="cmpDot" cx="200" cy="20" r="3" fill="#B4553A"/>
+      <path id="cmpTrace" d="" stroke="#B4553A" stroke-width="1" fill="none" opacity=".4"/>
+      <line x1="200" y1="52" x2="200" y2="72" stroke="rgba(22,24,26,.3)" stroke-width="1"/>
+      <line x1="191" y1="62" x2="209" y2="62" stroke="rgba(22,24,26,.3)" stroke-width="1"/>
+    </svg>
+    <div class="cmpTxt" id="cmpTxt">正在测绘…</div>
+  </div>
+</section>
+
+<!-- ========== RESULT ========== -->
+<section id="result" class="view">
+  <div class="rhead">
+    <div class="rt">
+      <span class="tag">测绘结果</span>
+      <span class="tag" id="rver"></span>
+      <span class="tag" id="rdate"></span>
+    </div>
+    <button class="back" id="topBtn">↑ 顶部</button>
+  </div>
+  <div class="rbody">
+    <div class="hero">
+      <div class="heroL">
+        <div class="rno" id="rno">No.09</div>
+        <h1 class="rname" id="rname">—</h1>
+        <div class="ren" id="ren">—</div>
+        <p class="rtag" id="rtag">—</p>
+        <div class="rkeys" id="rkeys"></div>
+        <div class="rchan" id="rchan"></div>
+      </div>
+      <div class="heroR">
+        <div id="mapBox"></div>
+        <div class="mapcap">你的坐标 · 横轴独立需求 · 纵轴靠近需求</div>
+      </div>
+    </div>
+
+    <div class="mod">
+      <div class="mhead"><span class="mnum">01</span><span class="mtitle">你是谁</span></div>
+      <div class="mbody"><p id="mIntro"></p></div>
+    </div>
+
+    <div class="mod">
+      <div class="mhead"><span class="mnum">02</span><span class="mtitle">关系中的你</span></div>
+      <div class="scenes" id="mScenes"></div>
+    </div>
+
+    <div class="mod">
+      <div class="mhead"><span class="mnum">03</span><span class="mtitle">剖面 · 七个读数</span></div>
+      <div class="profile" id="mProfile"></div>
+    </div>
+
+    <div class="mod">
+      <div class="mhead"><span class="mnum">04</span><span class="mtitle">你能给的，你要付的</span></div>
+      <div class="twocol" id="mTwoCol"></div>
+    </div>
+
+    <div class="mod">
+      <div class="mhead"><span class="mnum">05</span><span class="mtitle">你看不见的</span></div>
+      <div class="blind" id="mBlind"></div>
+    </div>
+
+    <div class="mod">
+      <div class="mhead"><span class="mnum">06</span><span class="mtitle">别人眼里的你</span></div>
+      <div class="extBody" id="mExt"></div>
+    </div>
+
+    <div class="mod">
+      <div class="mhead"><span class="mnum">07</span><span class="mtitle">合与不合</span></div>
+      <div class="pair" id="mPair"></div>
+      <p class="pairnote">以上判断以你为出发点，是单向的。同一段关系从对面看，可能是另一套结论。</p>
+    </div>
+
+    <div class="advice">
+      <div class="al">08 / 一句话</div>
+      <div class="at" id="mAdvice"></div>
+    </div>
+
+    <div class="coord">
+      <div class="coordGrid">
+        <div class="cg">
+          <div class="cl">靠近需求</div>
+          <div class="cv" id="cAx">—<small>/ 100</small></div>
+        </div>
+        <div class="cg">
+          <div class="cl">独立需求</div>
+          <div class="cv" id="cAv">—<small>/ 100</small></div>
+        </div>
+      </div>
+      <p class="cgnote" id="cNote"></p>
+      <p class="disc">
+        这不是判决，是你的当前位置。依恋倾向会随着关系经历移动——同一片地形，换个季节也会变。本测验不构成心理诊断，如果你在关系中长期感到痛苦，寻求专业帮助比任何测试都有用。
+      </p>
+    </div>
+
+    <div class="ract">
+      <button class="btn" id="saveBtn">保存结果卡</button>
+      <button class="btn ghost" id="againBtn">重新测绘</button>
+    </div>
+    <div class="cardwrap" id="cardPreview"></div>
+  </div>
+</section>
+
+<script>
+/* =========================================================
+   数据层
+   ========================================================= */
+
+var DIMS = ['AX','AV','TP','CP','RP','BD','HZ'];
+var DINFO = {
+  AX: {n:'靠近需求', d:'多需要对方的回应来确认安全'},
+  AV: {n:'独立需求', d:'多需要保持「我能自己搞定」'},
+  TP: {n:'推进节奏', d:'从好感到确定，你的自然速度'},
+  CP: {n:'冲突姿态', d:'冲突时第一个动作：趋近还是撤离'},
+  RP: {n:'修复意愿', d:'裂痕出现后，你会不会主动缝合'},
+  BD: {n:'边界强度', d:'自我在关系中的渗透程度'},
+  HZ: {n:'承诺视野', d:'能把关系纳入多远的未来'}
+};
+
+var CHANNELS = {
+  L:'语言', A:'行动', T:'时间', B:'身体', R:'仪式'
+};
+
+var EXT = {
+'01':{m:{l:'稳',d:'这个字会被当成义务。因为你稳，所以你可以多扛一点。'},
+       f:{l:'懂事',d:'这个词听起来像夸奖，实际上是一份长期的工作安排。'}},
+'02':{m:{l:'话少',d:'然后默认你不需要被问「你还好吗」。'},
+       f:{l:'好相处',d:'然后没人再问你想要什么。'}},
+'03':{m:{l:'靠谱',d:'靠谱的人不会被追问想要什么，只会被交付更多。'},
+       f:{l:'会过日子',d:'然后把这当成你天生就该会的。'}},
+'04':{m:{l:'想太多',d:'一个男人被允许的难过，常常只有愤怒这一种形状。'},
+       f:{l:'太敏感',d:'敏感被说成毛病，是因为它让别人不舒服。'}},
+'05':{m:{l:'眼光高',d:'其实你只是一直在爱一个还没出现的人。'},
+       f:{l:'太挑',d:'其实你只是一直在爱一个还没出现的人。'}},
+'06':{m:{l:'太黏',d:'这句话对男人说，比对女人说更重。'},
+       f:{l:'太黏，会吓跑人',d:'没人问你为什么需要那么近。'}},
+'07':{m:{l:'独立',d:'然后就不再来问你第二次。'},
+       f:{l:'冷',d:'独立在女人身上，常被读成敌意。'}},
+'08':{m:{l:'挑剔',d:'其实你只是不肯把自己交给一个不确定的人。'},
+       f:{l:'要求高',d:'其实你只是不肯把自己交给一个不确定的人。'}},
+'09':{m:{l:'忽冷忽热',d:'没人问你那段时间去了哪。'},
+       f:{l:'难搞',d:'没人问你那段时间去了哪。'}},
+'10':{m:{l:'有问题',d:'没人看见你推开的动作，是在求人留下。'},
+       f:{l:'作',d:'没人看见你推开的动作，是在求人留下。'}},
+'11':{m:{l:'没主见',d:'其实你只是很少被允许说出自己想要什么。'},
+       f:{l:'没主见',d:'其实你只是被教了太久要配合。'}},
+'12':{m:{l:'脾气大',d:'那是你唯一被允许使用的情绪。'},
+       f:{l:'情绪化',d:'那是你被允许使用的唯一武器。'}}
+};
+
+
+/* ---- 27 题 ---- */
+var QS = [
+  { n:'01', kind:'scene', text:'认识两周，感觉很好。你已经在心里往前跑了一小段。', opts:[
+      {k:'A', t:'已经在想以后的事了。', w:{TP:2,HZ:1}},
+      {k:'B', t:'想多看看，不着急定义。', w:{TP:-1}},
+      {k:'C', t:'会刻意慢一点，怕自己上头。', w:{TP:-2,AX:-1}},
+      {k:'D', t:'顺其自然，看它走到哪。', w:{TP:0}}
+  ]},
+  { n:'02', kind:'scene',
+    m:{ text:'第一次见对方的父母。饭桌上，对方妈妈问：「你现在做什么工作，稳定吗？」', opts:[
+      {k:'A', t:'老实说，说完一直惦记那句「稳定吗」。', w:{AX:2}},
+      {k:'B', t:'说清现状和打算，说完就放下了。', w:{AX:-2}},
+      {k:'C', t:'说得比实际好一点。', w:{AX:1,AV:1}},
+      {k:'D', t:'笑说「还在看」，把话题岔开。', w:{AV:2}}
+    ]},
+    f:{ text:'第一次见对方的父母。饭桌上，对方妈妈问：「你们打算什么时候结婚？」', opts:[
+      {k:'A', t:'老实说「还没想好」，说完一直惦记那个表情。', w:{AX:2}},
+      {k:'B', t:'说清自己的想法，不迎合也不回避。', w:{AX:-2}},
+      {k:'C', t:'说得比实际更确定一点。', w:{AX:1,AV:1}},
+      {k:'D', t:'笑说「看{T}」，把话题岔开。', w:{AV:2}}
+    ]}
+  },
+  { n:'03', kind:'state', dim:'AX', rev:false, text:'{T}一天不主动联系我，我就能感觉到情绪在往下掉。'},
+  { n:'04', kind:'scene', text:'你难过了一整天。{T}问你怎么了。', opts:[
+      {k:'A', t:'说「没事」，然后希望{T}自己看出来。', w:{AV:2,AX:1}},
+      {k:'B', t:'说了，但只说了一半。', w:{AV:1,AX:1}},
+      {k:'C', t:'全说了，包括那些不好听的。', w:{AV:-2}},
+      {k:'D', t:'说「让我自己待会儿」，然后真的一个人待着。', w:{AV:2,AX:-1}}
+  ]},
+  { n:'05', kind:'state', dim:'AV', rev:false, text:'我不太习惯向伴侣求助，哪怕是很小的事。'},
+  { n:'06', kind:'scene', text:'你们吵架了。{T}摔门进了房间。', opts:[
+      {k:'A', t:'跟进去，现在就说清楚。', w:{CP:2,AX:1}},
+      {k:'B', t:'在门外站着，等{T}自己出来。', w:{CP:1,AX:1}},
+      {k:'C', t:'出门散步一小时，回来再说。', w:{CP:-1}},
+      {k:'D', t:'收拾东西回自己家，等{T}打电话。', w:{CP:-2,AV:1}}
+  ]},
+  { n:'07', kind:'state', dim:'RP', rev:false, text:'冷战后，我通常是先开口的那个。'},
+  { n:'08', kind:'scene',
+    m:{ text:'{T}的朋友聚会。有人半开玩笑：「你怎么配得上{T}。」', opts:[
+      {k:'A', t:'笑笑过去，但记住了。', w:{AX:2,BD:-1}},
+      {k:'B', t:'当场接一句，把场面圆回来。', w:{AX:-1,CP:1}},
+      {k:'C', t:'事后跟{T}说「这句我不太舒服」。', w:{BD:2}},
+      {k:'D', t:'开始想「是不是真的配不上」。', w:{AX:2,AV:1}}
+    ]},
+    f:{ text:'{T}的朋友聚会。有人半开玩笑：「你可得抓紧，别让{T}跑了。」', opts:[
+      {k:'A', t:'笑笑过去，但记住了。', w:{AX:2,BD:-1}},
+      {k:'B', t:'当场接一句，把场面圆回来。', w:{AX:-1,CP:1}},
+      {k:'C', t:'事后跟{T}说「这句我不太舒服」。', w:{BD:2}},
+      {k:'D', t:'开始想「我是不是真的该抓紧」。', w:{AX:2,AV:1}}
+    ]}
+  },
+  { n:'09', kind:'state', dim:'AX', rev:false, text:'如果对方突然变冷淡，我会先检查是不是自己做错了什么。'},
+  { n:'10', kind:'scene', text:'深夜十一点，你发的那条消息一直没回。你已经看了三次手机。', opts:[
+      {k:'A', t:'再发一条「在吗」。', w:{AX:2}},
+      {k:'B', t:'把手机反扣，告诉自己明天再说，但半夜醒了一次。', w:{AX:1,AV:1}},
+      {k:'C', t:'关掉手机，明早起来再看。', w:{AX:-2,AV:1}},
+      {k:'D', t:'开始回想今天说过的每一句话，找自己哪里说错了。', w:{AX:1,AV:2}}
+  ]},
+  { n:'11', kind:'state', dim:'AV', rev:false, text:'我需要定期有一段完全属于自己的时间。'},
+  { n:'12', kind:'scene', text:'确认关系才三周，{T}已经开始说「我们以后」。', opts:[
+      {k:'A', t:'心里也跟着往前跑了。', w:{TP:2,HZ:1}},
+      {k:'B', t:'有点慌，想踩刹车。', w:{TP:-2,AV:1}},
+      {k:'C', t:'觉得正常，喜欢一个人就会想以后。', w:{TP:1}},
+      {k:'D', t:'不太想回应这个话题。', w:{TP:-1,HZ:-1}}
+  ]},
+  { n:'13', kind:'state', dim:'CP', rev:false, text:'冲突的时候，我更想马上解决，而不是先分开冷静。'},
+  { n:'14', kind:'scene', text:'有人问你：「你们以后打算怎么样？」', opts:[
+      {k:'A', t:'能具体说出三年后大概的样子。', w:{HZ:2}},
+      {k:'B', t:'说「走着看吧」，其实自己没想过。', w:{HZ:-2}},
+      {k:'C', t:'想过，但不敢说出来。', w:{HZ:1,AV:1}},
+      {k:'D', t:'不太喜欢这个问题。', w:{HZ:-1}}
+  ]},
+  { n:'15', kind:'state', dim:'TP', rev:false, text:'我很容易在关系早期就投入很多。'},
+  { n:'16', kind:'scene',
+    m:{ text:'{T}升职了，现在比你赚得多。{T}说这没什么。', opts:[
+      {k:'A', t:'替对方高兴，也确实没什么。', w:{AV:-2}},
+      {k:'B', t:'替对方高兴，但不太想再聊收入。', w:{AV:1}},
+      {k:'C', t:'心里开始算，这个差距会带来什么。', w:{AX:2,AV:1}},
+      {k:'D', t:'觉得「我在这段关系里的位置变了」。', w:{AX:2,AV:2}}
+    ]},
+    f:{ text:'你升职了，现在比{T}赚得多。{T}说这没什么。', opts:[
+      {k:'A', t:'替对方高兴，也确实没什么。', w:{AV:-2}},
+      {k:'B', t:'替对方高兴，但不太想再聊这件事。', w:{AV:1}},
+      {k:'C', t:'心里开始算，这个差距会带来什么。', w:{AX:2,AV:1}},
+      {k:'D', t:'觉得「我在这段关系里的位置变了」。', w:{AX:2,AV:2}}
+    ]}
+  },
+  { n:'17', kind:'state', dim:'BD', rev:true, text:'我不介意{T}参与我所有的决定。'},
+  { n:'18', kind:'scene', text:'{T}做了一件让你很不舒服的事，但{T}说「我没那个意思」。', opts:[
+      {k:'A', t:'当场说清楚，哪怕吵起来。', w:{CP:2}},
+      {k:'B', t:'说「算了」，然后记很久。', w:{CP:-1}},
+      {k:'C', t:'过两天找个平静的时候讲。', w:{CP:1}},
+      {k:'D', t:'不讲，看{T}下次会不会自己意识到。', w:{CP:-2,AX:1}}
+  ]},
+  { n:'19', kind:'state', dim:'AX', rev:true, text:'我不太需要对方频繁确认{T}爱我。'},
+  { n:'20', kind:'scene', text:'{T}有一些你不喜欢的习惯。', opts:[
+      {k:'A', t:'试着习惯，反正也不是大事。', w:{BD:-2}},
+      {k:'B', t:'直说，看{T}改不改。', w:{BD:2}},
+      {k:'C', t:'心里有个清单，攒到一定程度再说。', w:{BD:1}},
+      {k:'D', t:'会想「我们是不是本来就不合适」。', w:{BD:1,HZ:-1}}
+  ]},
+  { n:'21', kind:'state', dim:'RP', rev:true, text:'如果{T}不来找我，我也不会去找{T}。'},
+  { n:'22', kind:'scene', text:'{T}说晚上给你打电话，到了十一点没有动静。', opts:[
+      {k:'A', t:'拨过去，问{T}在干嘛。', w:{AX:2}},
+      {k:'B', t:'不打，等{T}解释，但整晚都睡不好。', w:{AX:1,AV:1}},
+      {k:'C', t:'直接睡了，明天再说。', w:{AX:-2}},
+      {k:'D', t:'发一条「今天先睡了，明天聊」，然后真的睡了。', w:{AX:-1,AV:1}}
+  ]},
+  { n:'23', kind:'state', dim:'AV', rev:false, text:'让另一个人深度参与我的生活，我会觉得有点不安。'},
+  { n:'24', kind:'state', dim:'HZ', rev:false, text:'我会自然地想象和对方几年后的生活。'},
+  { n:'25', kind:'anchor', text:'我从来不会因为对方回消息的速度而影响心情。'},
+  { n:'26', kind:'state', dim:'RP', rev:false, text:'关系里的小摩擦，我一般会主动说出口。'},
+  { n:'27', kind:'channel', text:'让{T}真正感觉到「被爱」，你最自然的做法是——', sub:'最多选两项', opts:[
+      {k:'L', t:'说出来：直接讲「我喜欢你」。'},
+      {k:'A', t:'做出来：记住{T}提过的事，替{T}解决。'},
+      {k:'T', t:'花时间：把整块时间给{T}，不干别的。'},
+      {k:'B', t:'有身体：牵手、靠着{T}、不走开。'},
+      {k:'R', t:'有仪式：固定的日子、固定的方式，从不缺席。'}
+  ]}
+];
+
+/* ---- 12 型 ---- */
+var TYPES = {
+'01':{no:'01',name:'灯塔岬',en:'Cape Light',band:'稳定带',ax:26,av:22,
+  tag:'你是那个先稳住自己的人。',
+  keys:['承接','抗压','被需要'],
+  intro:'你身上有一种别人很快会依赖的东西：你不慌。对方情绪塌下来的时候，你不会跟着塌，你会先说「我在」。这件事你做得太自然了，自然到你从来没把它算成一种付出。你不太需要对方哄你，也不太会把「我今天很难受」说出口——不是不想说，是觉得说了会让场面变复杂。于是你成了那个永远可以靠的人。问题是，靠山也会想有人靠一下。',
+  scenes:[['刚开始','你会主动安排、主动关心，很快让对方觉得「跟你在一起很省心」。'],
+          ['吵架时','你不吵。你会等对方说完，然后讲道理，通常是你先低头去缓和。'],
+          ['长期之后','你成了关系的稳定器。{T}习惯了你不会走，你也习惯了自己不说。']],
+  strength:['情绪容量大','可靠','不制造戏剧'],
+  cost:['容易变成照顾者','自己的需求排到最后','累到某个点会突然抽离'],
+  blind:['你以为的「我没事」，对方读成「你不需要我」。','你把承接当成本能，所以从没教过对方怎么接住你。'],
+  fit:{n:'09',why:'{T}需要空间，你给得起，也不会因为{T}退潮而恐慌'},
+  clash:{n:'10',why:'{T}的推拉会不断消耗你的容量，而你不会喊停'},
+  advice:'每周有一次，先说你的需求，再说{T}的。哪怕只是「今天我有点累，想被问一句怎么了」。'},
+
+'02':{no:'02',name:'深水港',en:'Deep Harbor',band:'稳定带',ax:32,av:16,
+  tag:'你的爱是水位，不是浪。',
+  keys:['稳定','沉默','长期'],
+  intro:'你不擅长「热烈」。别人用惊喜、用密集的消息、用夸张的表达证明爱，你用「我一直都在」。你的爱是水位线，平时看不出来，退潮的时候才知道它有多深。你很少许诺，但你说过的话基本都做到了。你也不喜欢被追问「你到底爱不爱我」——你觉得这个问题问出来，就已经说明你不信了。',
+  scenes:[['刚开始','你慢。别人以为你不够喜欢，其实你只是在确认自己是不是真的要认真。'],
+          ['吵架时','你不喜欢冲突，会退开，等情绪过去再回来，回来时通常已经想好了怎么解决。'],
+          ['长期之后','你是那种十年后还在的人。但你也会发现，对方要的不只是「你在」，还要「你说」。']],
+  strength:['长期可靠','不制造戏剧','说到做到'],
+  cost:['热度不足容易被误读','表达通道单一','情绪被自己吞掉'],
+  blind:['你把「稳定」当成了表达，对方要的是「被看见」。','你把「不制造麻烦」当成了体贴，对方却收不到任何信号。'],
+  fit:{n:'03',why:'你们都信长期，也都不需要对方天天证明'},
+  clash:{n:'05',why:'{T}要的是燃烧感，你给的是恒温，{T}会觉得你不够爱'},
+  advice:'把「我一直在」翻译成一次具体的主动。今晚发一条没有目的的「今天想到你了」。'},
+
+'03':{no:'03',name:'三角洲',en:'Delta',band:'稳定带',ax:34,av:32,
+  tag:'你把关系当成一件需要共同建造的东西。',
+  keys:['共建','规划','日常'],
+  intro:'你不太相信「感觉」，你相信「经营」。你会记得{T}说过想去的城市，会在意两个人有没有共同的节奏，会不自觉地把关系往「更好的版本」推。这不是控制欲，是你表达爱的方式——你想让这段关系长出东西来。你也会累，因为不是每个人都想跟你一起画图纸。',
+  scenes:[['刚开始','你会很快开始规划，比如下次去哪、下个月做什么。'],
+          ['吵架时','你会把冲突当成「需要解决的问题」，你会提出方案，而不是发泄。'],
+          ['长期之后','你们的生活会变得很有秩序，但也可能变得很像一个项目。']],
+  strength:['有方向感','扛得住长期','把爱落到具体的事上'],
+  cost:['容易把爱变成项目管理','对方不参与时你会觉得被辜负','松弛感不足'],
+  blind:['你规划的是「我们」，对方感受到的是「进度表」。','你把关系推进得越顺，对方越难开口说「我其实跟不上」。'],
+  fit:{n:'02',why:'{T}稳，你推，你们能把日子过成结构'},
+  clash:{n:'06',why:'{T}要的是浓度，你要的是方向，两个人不在一个频道'},
+  advice:'留一块不做规划的地方。一个月里有一天，不安排、不总结、不推进，就待着。'},
+
+'04':{no:'04',name:'潮间带',en:'Intertidal',band:'追逐带',ax:74,av:24,
+  tag:'你的岸线因回应而移动。',
+  keys:['敏感','反复','高分辨率'],
+  intro:'你对关系的分辨率高得离谱。{T}一个字的变化、一个句号换成省略号，你都能感觉到。这不是你想太多，是你真的接收到了。问题是，接收到之后你很难不被它影响——你的情绪水位跟着{T}的回应涨落，{T}热你就满，{T}冷你就退。你会反复确认，但又怕确认显得难看，于是把「你在吗」改成「在干嘛」，把「我需要你」改成「没事」。',
+  scenes:[['刚开始','你会非常投入，也会非常小心，反复读{T}的每条消息。'],
+          ['吵架时','你会追着说清楚，因为你受不了悬着的感觉。'],
+          ['长期之后','你会发展出一套精密的探测系统，但对方可能完全不知道你在探测。']],
+  strength:['投入','敏锐','能接住别人的细微情绪'],
+  cost:['内耗严重','容易被一句无心的话击穿','反复确认会消耗对方'],
+  blind:['你确认的其实是「{T}还在不在」，不是「我们好不好」。','你把每一次回应都当成关系的体检报告，而对方可能只是在忙。'],
+  fit:{n:'01',why:'{T}稳得住你的涨落，也不会因为你的确认而烦'},
+  clash:{n:'07',why:'你越靠近{T}越退，你越退{T}越远，会形成死循环'},
+  advice:'把「你在吗」换成一句直白的索取：「我今天需要你说一句喜欢我。」直接要，比试探有效十倍。'},
+
+'05':{no:'05',name:'追光高原',en:'Sunward Plateau',band:'追逐带',ax:82,av:20,
+  tag:'你爱的是可能性，不是眼前这个人。',
+  keys:['理想化','燃烧','投射'],
+  intro:'你心动得很快，而且心动的对象往往不是{T}本人，是{T}可能成为的样子。你能在一个人身上看见光，然后把那束光当成{T}的全部。你会为{T}想象一个更好的版本，然后爱上那个版本。这不是肤浅，这是你的天赋——你确实能看见人的潜力。但当现实追上想象，你会失望，而你会以为是{T}变了。',
+  scenes:[['刚开始','你会很快投入，觉得「就是{T}了」，热烈得让对方受宠若惊。'],
+          ['吵架时','你会失望，因为你发现{T}不在你想象的那个位置上。'],
+          ['长期之后','要么你接受了{T}真实的样子，要么你开始看向别处的光。']],
+  strength:['热情','想象力','能看见别人的可能性'],
+  cost:['反复失望','对方永远达不到','容易错过真实的好'],
+  blind:['你失望的对象是幻想，不是{T}。','你爱的强度来自想象，所以真实的人总显得不够亮。'],
+  fit:{n:'03',why:'{T}能把关系落到地上，给你一个可以着陆的地方'},
+  clash:{n:'02',why:'{T}太安静，你会怀疑这段关系是不是死了'},
+  advice:'每次心动之后，写下{T}三个真实的缺点，再看还心动吗。写得出来，才叫喜欢。'},
+
+'06':{no:'06',name:'雨林',en:'Undergrowth',band:'追逐带',ax:70,av:38,
+  tag:'你怕的不是失去{T}，是失去「我们」。',
+  keys:['共生','高浓度','边界模糊'],
+  intro:'你不太会区分「我」和「我们」。{T}喜欢的东西你会喜欢，{T}的朋友会变成你的朋友，{T}的作息会慢慢变成你的作息。这不是失去自我，这是你觉得爱本来就该是这样——两个人长在一起。你给得很多，也非常需要对方给同样多，因为一旦浓度降下来，你会觉得这段关系在死。',
+  scenes:[['刚开始','你会迅速把对方织进自己的每一天，几乎不给彼此留缝隙。'],
+          ['吵架时','你最怕的是「{T}需要空间」这句话，因为它听起来像撤退。'],
+          ['长期之后','你会发现自己很难说出「我想要什么」，因为你一直在想「我们要什么」。']],
+  strength:['全然投入','亲密能力极强','不计较'],
+  cost:['离开时是身份级的崩塌','容易失去自己的偏好','浓度要求太高'],
+  blind:['你把「我们」当成了「我」的替身。','你越把对方织进来，越难分辨哪些感受本来是你自己的。'],
+  fit:{n:'01',why:'{T}承接得住这么高的浓度，也不会被淹没'},
+  clash:{n:'09',why:'{T}要的透气，对你来说就是退潮'},
+  advice:'保留一件只属于你、{T}不必参与的事。不用大，一件就够。'},
+
+'07':{no:'07',name:'孤岛',en:'Isle',band:'自守带',ax:28,av:76,
+  tag:'你先确保自己不会沉。',
+  keys:['自足','独自消化','不求救'],
+  intro:'你很能干，这是真的。事情来了你自己处理，情绪来了你自己消化，你不会把重量压在别人身上——不是因为没人可压，是你不习惯。你把「求助」和「风险」放在了同一个抽屉里：万一{T}嫌烦呢，万一{T}接不住呢，万一我开口之后关系就变味了呢。于是你选择不说。别人会说你独立，只有你自己知道，独立有时候是提前离场。',
+  scenes:[['刚开始','你会显得很好相处，因为你从不多要求什么。'],
+          ['吵架时','你会退出去，不是冷战，是你需要自己消化完才能说话。'],
+          ['长期之后','对方会觉得进不来。{T}不会说你冷漠，{T}会说{T}不知道你在想什么。']],
+  strength:['独立','不消耗别人','抗压'],
+  cost:['对方会觉得没有位置','长期后被离场','情绪没有出口'],
+  blind:['你的「我能自己处理」，在对方听来是「你不需要我」。','你把「不需要」说得太熟练，久了自己也信了。'],
+  fit:{n:'09',why:'{T}懂退潮，不会把你的独处当成拒绝'},
+  clash:{n:'04',why:'{T}一靠近你就退，{T}会一路追，最后两个人都累'},
+  advice:'每周主动分享一件「还没解决的事」。不是求{T}帮忙，是让{T}知道你在里面。'},
+
+'08':{no:'08',name:'雪线',en:'Snowline',band:'自守带',ax:22,av:82,
+  tag:'靠近你需要通行证。',
+  keys:['门槛','标准','筛选'],
+  intro:'你有一整套看不见的标准。不是物质条件，是更细的东西：{T}怎么对待服务员、{T}会不会在你说话时看手机、{T}在不舒服的时候是什么样子。你不解释这套标准，你只是默默地筛。符合的人很少，所以你觉得遇到对的人很难——但你不愿意降低标准，因为你觉得降低标准就是在骗自己。',
+  scenes:[['刚开始','你会观察很久，几乎不主动，但一旦认定就非常坚定。'],
+          ['吵架时','你不吵，你会判断。你在心里评估这件事说明了{T}是什么人。'],
+          ['长期之后','你的界限会非常清楚，对方要么完全在界内，要么在界外。']],
+  strength:['不将就','标准清楚','关系质量高'],
+  cost:['门槛太高会筛掉本可以的人','显得冷','错过磨合的可能性'],
+  blind:['你把「谨慎」当成了「标准」，两者不是一回事。','你的标准保护了你，也让你很少有被意外打动的时候。'],
+  fit:{n:'03',why:'{T}愿意花时间证明自己，而你有耐心看{T}证明'},
+  clash:{n:'06',why:'{T}的浓度会撞上你的门槛，两个人都觉得被冒犯'},
+  advice:'给一个「没完全达标但让你舒服」的人一次机会。只看「舒服」这一项，别的先不管。'},
+
+'09':{no:'09',name:'季风草原',en:'Monsoon Plain',band:'自守带',ax:40,av:66,
+  tag:'你不是不爱，你是需要透气。',
+  keys:['周期','空间','退潮'],
+  intro:'你身上有个节奏，别人很容易误读。你会全力以赴地热，然后突然想清空。不是不爱了，是你的容量满了，需要一段时间什么都不要。你在退潮期不想解释，因为在你看来这件事不需要解释——「我需要空间」是一句陈述，不是拒绝。但对方听到的往往是「你让我窒息」，于是你越解释越像在逃跑。',
+  scenes:[['刚开始','你是最热的那种人，消息秒回，计划说走就走。'],
+          ['吵架时','你会说「我们冷静一下」，然后真的冷静三天。对方在第三天已经开始想最坏的结果。'],
+          ['长期之后','如果对方学会了你的潮汐表，这段关系会非常舒服。学不会，就会一直在等你回岸。']],
+  strength:['不黏人','给空间','有完整的自我'],
+  cost:['退潮被读成撤退','解释成本高','对方长期处在不确定里'],
+  blind:['你说「我需要空间」是事实陈述，{T}听成「你让我窒息」。','你退潮时不说清楚，对方只能用最坏的版本填补空白。'],
+  fit:{n:'07',why:'{T}不需要你一直在线，你们能共享沉默'},
+  clash:{n:'06',why:'{T}要浓度，你要间隔，这是结构性冲突'},
+  advice:'把「我要空间」改成「我需要两小时，晚上八点我找你」。给出时长和回程，退潮才不会变成失踪。'},
+
+'10':{no:'10',name:'断层带',en:'Fault Line',band:'拉锯带',ax:76,av:72,
+  tag:'我推你走，是想你留下来。',
+  keys:['推拉','测试','反复'],
+  intro:'你非常想靠近，但靠近到某个距离，警报就会响。响的时候你会做一件事：先把对方推开——冷下来、说狠话、突然不需要{T}。然后你会盯着{T}的反应，看{T}会不会走。{T}不走，你会松一口气；{T}走了，你会想「果然」。这个测试你做过很多次，每次都在教对方怎么离开你。',
+  scenes:[['刚开始','你会非常迷人，热烈、投入、几乎让人上瘾。'],
+          ['吵架时','你会说最难听的那句，然后立刻后悔，但不会先低头。'],
+          ['长期之后','对方会变得小心翼翼，你也变得越来越不相信「{T}是真的在」。']],
+  strength:['感受力极强','关系里有张力','爱得真'],
+  cost:['反复推拉，双方都疲惫','自我实现的预言','修复成本极高'],
+  blind:['你测试的是「{T}会不会走」，但每次测试都在教{T}走。','你越测试，越确信自己不值得被留下——而证据是你自己造的。'],
+  fit:{n:'01',why:'{T}足够稳，不会被你的推拉带走'},
+  clash:{n:'07',why:'你一推{T}就退，退了就不回来，正好印证你的恐惧'},
+  advice:'在想推开{T}的那一刻，先说一句：「我现在有点想跑，但这跟你无关。」就这一句。'},
+
+'11':{no:'11',name:'雾海',en:'Fog Sea',band:'拉锯带',ax:64,av:58,
+  tag:'在你面前，我不知道我是谁。',
+  keys:['未定','镜像','随形'],
+  intro:'你适应力很强，强到你自己都不知道哪些是你的偏好，哪些是跟着对方长出来的。{T}喜欢安静，你也就安静了；{T}喜欢热闹，你也觉得热闹挺好。这不虚伪，你是真的都能接受。但接受久了，你会发现自己说不出「我想要什么」——不是没有，是那个「我」很久没被问过了。',
+  scenes:[['刚开始','你会很快跟上对方的节奏，让人觉得你们特别合。'],
+          ['吵架时','你容易先道歉，因为你怕争下去会失去{T}，而你不太确定没有{T}你是谁。'],
+          ['长期之后','你可能会突然崩溃一次，说「我不知道我是谁」，而对方完全不明白这句话从哪来。']],
+  strength:['适应力强','包容','不容易起冲突'],
+  cost:['长期后失去自己的判断','容易被不合适的人塑形','崩溃来得突然'],
+  blind:['你以为的「随和」，是一次次的自我让渡累积出来的。','你太会配合，所以对方爱上的可能是一个为{T}定制的版本。'],
+  fit:{n:'03',why:'{T}会问你「你想要什么」，而且真的会等答案'},
+  clash:{n:'08',why:'{T}的标准很硬，你会不断调整自己去够，最后变形'},
+  advice:'在关系之外留一个能给你反馈的圈子。你需要一面不属于{T}的镜子。'},
+
+'12':{no:'12',name:'冰川裂隙',en:'Crevasse',band:'拉锯带',ax:86,av:80,
+  tag:'我烧完，就冻住了。',
+  keys:['极端','封冻','不可预测'],
+  intro:'你的爱是两档的，中间没有过渡。热的时候你把一切给出去，冷的时候你什么都不想给，连一句话都觉得重。发作之后你会进入一段封冻期，那段时间你拒绝一切接触，因为你怕自己再说出什么。对方最难受的不是你冷，是{T}不知道这次封冻会持续多久，也不知道下一次解冻是什么时候。',
+  scenes:[['刚开始','你会非常快地烧起来，几乎不给对方反应的时间。'],
+          ['吵架时','你会爆发，然后彻底关掉。消息不回，电话不接，门是关着的。'],
+          ['长期之后','如果对方熬过了几次封冻，你们会很牢。但多数人熬不过第二次。']],
+  strength:['爱得极烈','记忆深刻','感受浓度高'],
+  cost:['封冻期无法靠近','对方长期处在不确定里','关系的可预测性极低'],
+  blind:['你以为封冻是「冷静」，对方经历的是「消失」。','你把封冻当成保护，对方经历的是被删除。'],
+  fit:{n:'01',why:'{T}能在封冻期守住灯塔，等你解冻'},
+  clash:{n:'04',why:'你的消失会击穿{T}最深的恐惧，然后{T}追，你更冷'},
+  advice:'封冻期发一条：「我需要几天，不是结束。」一句话能救一段关系。'}
+};
+
+/* =========================================================
+   状态
+   ========================================================= */
+var KEY = 'loveterrain.v1';
+var VER = 'm';          // m = 她在你对面 ； f = 他在你对面
+var PV  = '她';         // 伴侣代词
+var AQ  = [];
+var state = { i:0, ans:{}, ch:[], ver:'m' };
+
+function setVer(v){
+  VER = v;
+  PV = (v === 'm') ? '她' : '他';
+  state.ver = v;
+}
+function bakeQs(){
+  AQ = QS.map(function(q){
+    if(q.m && q.f){
+      var v = (VER === 'f') ? q.f : q.m;
+      return { n:q.n, kind:q.kind, text:v.text, opts:v.opts, dim:q.dim, rev:q.rev };
+    }
+    return q;
+  });
+}
+VER = ''; PV = '她'; bakeQs();
+var locked = false;
+
+function load(){
+  try{
+    var s = JSON.parse(localStorage.getItem(KEY));
+    if(s && typeof s.i === 'number' && s.ans) return s;
+  }catch(e){}
+  return null;
+}
+function save(){
+  try{ localStorage.setItem(KEY, JSON.stringify(state)); }catch(e){}
+}
+function clearSave(){
+  try{ localStorage.removeItem(KEY); }catch(e){}
+}
+
+/* =========================================================
+   等高线生成
+   ========================================================= */
+function contourSVG(cx, cy, base, count, seed, colorA, colorB){
+  var out = '';
+  for(var i=0;i<count;i++){
+    var rr0 = base * (1 + i*0.105);
+    var ox = Math.sin(seed + i*0.7) * rr0 * 0.15;
+    var oy = Math.cos(seed*1.3 + i*0.55) * rr0 * 0.11;
+    var pts = [];
+    for(var k=0;k<=54;k++){
+      var a = k/54*Math.PI*2;
+      var w = 1
+        + Math.sin(a*3 + i*0.55 + seed)*0.13
+        + Math.sin(a*5 - i*0.33 + seed*1.7)*0.07
+        + Math.sin(a*7 + i*0.2 + seed*0.8)*0.035
+        + Math.sin(a*2 + i*0.9)*0.06;
+      var rr = rr0*w;
+      pts.push([ (cx+ox + Math.cos(a)*rr).toFixed(1), (cy+oy + Math.sin(a)*rr*0.78).toFixed(1) ]);
+    }
+    var major = (i % 4 === 0);
+    var c = major ? colorA : colorB;
+    var sw = major ? 1.25 : 0.8;
+    var op = major ? 0.8 : (0.52 - i*0.024);
+    if(op < 0.14) op = 0.14;
+    out += '<path d="M'+pts.map(function(p){return p[0]+' '+p[1];}).join(' L')+' Z" fill="none" stroke="'+c+'" stroke-width="'+sw+'" opacity="'+op.toFixed(2)+'"/>';
+  }
+  return out;
+}
+document.getElementById('ct1').innerHTML = contourSVG(190,200,44,17,1.2,'#A0714F','#6B6E70');
+document.getElementById('ct2').innerHTML = contourSVG(300,140,58,13,3.4,'#6E7A5E','#A0714F');
+
+
+function applyP(root){
+  if(!root) return;
+  var w = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, null, false);
+  var arr = [], n;
+  while((n = w.nextNode())){ if(n.nodeValue && n.nodeValue.indexOf('{T}') >= 0) arr.push(n); }
+  arr.forEach(function(x){ x.nodeValue = x.nodeValue.replace(/\{T\}/g, PV); });
+}
+
+/* =========================================================
+   视图切换
+   ========================================================= */
+function show(id){
+  ['intro','quiz','computing','result'].forEach(function(v){
+    document.getElementById(v).classList.remove('on');
+  });
+  document.getElementById(id).classList.add('on');
+  window.scrollTo(0,0);
+}
+
+/* =========================================================
+   答题渲染
+   ========================================================= */
+var qbody = document.getElementById('qbody');
+var curNo = document.getElementById('curNo');
+var prog  = document.getElementById('prog');
+var backBtn = document.getElementById('backBtn');
+
+function renderQ(idx){
+  var q = AQ[idx];
+  if(!q) return;
+  curNo.textContent = q.n;
+  prog.style.width = (idx/AQ.length*100)+'%';
+  backBtn.classList.toggle('off', idx === 0);
+
+  var html = '';
+  var kindName = q.kind==='scene' ? '场景' : q.kind==='state' ? '陈述' : q.kind==='anchor' ? '陈述' : '最后一项';
+  html += '<div class="qmeta"><span class="sq"></span><span class="tx">'+kindName+' · '+q.n+'</span></div>';
+  html += '<h2 class="qtext">'+q.text+'</h2>';
+
+  if(q.kind==='scene' || q.kind==='channel'){
+    html += '<ul class="opts" data-kind="'+q.kind+'">';
+    q.opts.forEach(function(o, i){
+      if(q.kind === 'channel'){
+        html += '<li class="multi" data-i="'+i+'"><span class="k"></span><span class="t">'+o.t+'</span></li>';
+      } else {
+        html += '<li data-i="'+i+'"><span class="k">'+o.k+'</span><span class="t">'+o.t+'</span></li>';
+      }
+    });
+    html += '</ul>';
+    if(q.kind==='channel'){
+      html += '<p class="hint" id="chHint">已选 0 / 2</p>';
+      html += '<button class="go" id="goBtn" disabled>开始测绘 →</button>';
+    }
+  } else {
+    html += '<div class="scale">';
+    html += '<div class="cells" data-kind="'+q.kind+'">';
+    ['1','2','3','4','5'].forEach(function(v,i){
+      html += '<button data-i="'+i+'">'+v+'</button>';
+    });
+    html += '</div>';
+    html += '<div class="ends"><span>完全不像</span><span>非常像我</span></div>';
+    html += '</div>';
+  }
+
+  qbody.innerHTML = html;
+  restoreAnswer(idx);
+
+  // 绑定
+  if(q.kind==='scene'){
+    qbody.querySelectorAll('.opts li').forEach(function(li){
+      li.addEventListener('click', function(){ pickScene(idx, parseInt(li.dataset.i,10), li); });
+    });
+  } else if(q.kind==='channel'){
+    qbody.querySelectorAll('.opts li').forEach(function(li){
+      li.addEventListener('click', function(){ toggleChannel(parseInt(li.dataset.i,10), li); });
+    });
+    document.getElementById('goBtn').addEventListener('click', function(){
+      if(!locked) finish();
+    });
+  } else {
+    qbody.querySelectorAll('.cells button').forEach(function(btn){
+      btn.addEventListener('click', function(){ pickState(idx, parseInt(btn.dataset.i,10), btn); });
+    });
+  }
+
+  applyP(qbody);
+
+  // 入场
+  qbody.classList.remove('fade');
+  qbody.style.transition = 'none';
+  qbody.style.opacity = '0';
+  qbody.style.transform = 'translateY(9px)';
+  requestAnimationFrame(function(){
+    qbody.style.transition = 'opacity .32s ease, transform .32s ease';
+    qbody.style.opacity = '1';
+    qbody.style.transform = 'translateY(0)';
+  });
+  if(window.scrollY > 0) window.scrollTo(0, 0);
+}
+
+function restoreAnswer(idx){
+  var q = AQ[idx];
+  if(q.kind==='scene'){
+    var a = state.ans[idx];
+    if(typeof a === 'number'){
+      var li = qbody.querySelector('.opts li[data-i="'+a+'"]');
+      if(li) li.classList.add('pick');
+    }
+  } else if(q.kind==='channel'){
+    if(!Array.isArray(state.ch)) state.ch = [];
+    qbody.querySelectorAll('.opts li').forEach(function(li){
+      if(state.ch.indexOf(parseInt(li.dataset.i,10)) >= 0) li.classList.add('pick');
+    });
+    updateChHint();
+  } else {
+    var b = state.ans[idx];
+    if(typeof b === 'number'){
+      var btn = qbody.querySelector('.cells button[data-i="'+b+'"]');
+      if(btn) btn.classList.add('pick');
+    }
+  }
+}
+
+function pickScene(idx, i, li){
+  if(locked) return;
+  locked = true;
+  li.classList.add('pick');
+  state.ans[idx] = i;
+  save();
+  setTimeout(function(){
+    locked = false;
+    if(idx + 1 < AQ.length){ state.i = idx+1; save(); renderQ(idx+1); }
+    else finish();
+  }, 300);
+}
+
+function pickState(idx, i, btn){
+  if(locked) return;
+  locked = true;
+  btn.classList.add('pick');
+  state.ans[idx] = i;
+  save();
+  setTimeout(function(){
+    locked = false;
+    if(idx + 1 < AQ.length){ state.i = idx+1; save(); renderQ(idx+1); }
+    else finish();
+  }, 300);
+}
+
+function toggleChannel(i, li){
+  var pos = state.ch.indexOf(i);
+  if(pos >= 0){ state.ch.splice(pos,1); li.classList.remove('pick'); }
+  else{
+    if(state.ch.length >= 2) return;
+    state.ch.push(i); li.classList.add('pick');
+  }
+  updateChHint();
+  save();
+}
+function updateChHint(){
+  var h = document.getElementById('chHint');
+  var g = document.getElementById('goBtn');
+  if(!h) return;
+  h.textContent = '已选 ' + state.ch.length + ' / 2';
+  if(g) g.disabled = state.ch.length === 0;
+}
+
+backBtn.addEventListener('click', function(){
+  if(state.i > 0){ state.i--; save(); renderQ(state.i); }
+});
+
+/* =========================================================
+   计分
+   ========================================================= */
+function levelValue(rev, i){
+  return rev ? (4 - i) : i;
+}
+
+function compute(){
+  var raw = {}, mn = {}, mx = {};
+  var minsum = {}, maxsum = {};
+  DIMS.forEach(function(d){ raw[d]=0; mn[d]=0; mx[d]=0; });
+
+  AQ.forEach(function(q, idx){
+    if(q.kind === 'scene'){
+      var a = state.ans[idx];
+      if(typeof a !== 'number') a = 1;
+      DIMS.forEach(function(d){
+        var vals = q.opts.map(function(o){ return (o.w && o.w[d] !== undefined) ? o.w[d] : 0; });
+        var lo = Math.min.apply(null, vals);
+        var hi = Math.max.apply(null, vals);
+        mn[d] += lo; mx[d] += hi;
+        raw[d] += (q.opts[a].w && q.opts[a].w[d] !== undefined) ? q.opts[a].w[d] : 0;
+      });
+    } else if(q.kind === 'state'){
+      var b = state.ans[idx];
+      if(typeof b !== 'number') b = 2;
+      var vals2 = [0,1,2,3,4];
+      if(q.rev) vals2 = [4,3,2,1,0];
+      mn[q.dim] += 0; mx[q.dim] += 4;
+      raw[q.dim] += vals2[b];
+    }
+  });
+
+  // 中线：以「每题平均作答」为 50 分基准
+  var midsum = {}, half = {};
+  DIMS.forEach(function(d){
+    var avg = 0, count = 0;
+    AQ.forEach(function(q, idx){
+      if(q.kind === 'scene'){
+        var vals = q.opts.map(function(o){ return (o.w && o.w[d] !== undefined) ? o.w[d] : 0; });
+        avg += vals.reduce(function(a,b){return a+b;},0)/vals.length;
+      } else if(q.kind === 'state' && q.dim === d){
+        avg += 2; count += 1;
+      }
+    });
+    midsum[d] = avg;
+  });
+
+  var score = {};
+  DIMS.forEach(function(d){
+    var mid = midsum[d];
+    if(mx[d] - mn[d] <= 0){ score[d] = 50; return; }
+    var up = mx[d] - mid, down = mid - mn[d];
+    var v;
+    if(raw[d] >= mid){
+      v = up > 0 ? 50 + (raw[d] - mid) / up * 50 : 50;
+    } else {
+      v = down > 0 ? 50 - (mid - raw[d]) / down * 50 : 50;
+    }
+    score[d] = Math.max(0, Math.min(100, Math.round(v)));
+  });
+  return score;
+}
+
+/* ---- 效度检查 ---- */
+function validity(){
+  var flags = [];
+  var s = compute();
+  var a25 = state.ans[24];           // 绝对化陈述（锚）
+  var a26 = state.ans[25];           // 小摩擦会主动说出口 → 高 RP
+  var a21 = state.ans[20];           // 他不找我我也不找他 → 高 RP 的反向
+
+  if(typeof a25 === 'number' && a25 >= 3 && s.AX > 62){
+    flags.push('有一处作答前后互相矛盾');
+  }
+  if(typeof a26 === 'number' && typeof a21 === 'number'){
+    if(a26 >= 3 && a21 >= 3){
+      flags.push('有两处作答指向相反的方向');
+    }
+  }
+  return flags;
+}
+
+/* ---- 主型判定 ---- */
+function judge(s){
+  var AXh = s.AX >= 50;
+  var AVh = s.AV >= 50;
+
+  if(!AXh && !AVh){
+    if(s.HZ >= 56 && s.BD <= 58) return '03';
+    if(s.RP >= 55) return '01';
+    return '02';
+  }
+  if(AXh && !AVh){
+    if(s.BD <= 45) return '06';
+    if(s.TP >= 62) return '05';
+    return '04';
+  }
+  if(!AXh && AVh){
+    if(s.BD >= 60) return '08';
+    if(s.CP <= 45) return '09';
+    return '07';
+  }
+  if(s.BD >= 58 && s.AX >= 62) return '12';
+  if(s.CP <= 42) return '10';
+  if(s.BD <= 48) return '11';
+  return '10';
+}
+
+/* =========================================================
+   结果渲染
+   ========================================================= */
+var current = null;
+
+function renderResult(s){
+  var key = judge(s);
+  var t = TYPES[key];
+  current = {type: t, score: s};
+
+  var d = new Date();
+  var ds = d.getFullYear() + '.' + String(d.getMonth()+1).padStart(2,'0') + '.' + String(d.getDate()).padStart(2,'0');
+  document.getElementById('rdate').textContent = ds;
+  document.getElementById('rver').textContent = (VER === 'm') ? '她视角' : '他视角';
+
+  document.getElementById('rno').textContent = 'No.' + t.no + ' · ' + t.band;
+  document.getElementById('rname').textContent = t.name;
+  document.getElementById('ren').textContent = t.en;
+  document.getElementById('rtag').textContent = t.tag;
+
+  document.getElementById('rkeys').innerHTML = t.keys.map(function(k){
+    return '<span>'+k+'</span>';
+  }).join('');
+
+  var chKeys = (state.ch || []).map(function(i){
+    var o = AQ[26].opts[i];
+    return o ? CHANNELS[o.k] : '';
+  }).filter(Boolean);
+  document.getElementById('rchan').textContent = chKeys.length ? '你给爱的方式 · ' + chKeys.join(' / ') : '';
+
+  document.getElementById('mIntro').textContent = t.intro;
+
+  document.getElementById('mScenes').innerHTML = t.scenes.map(function(sc){
+    return '<div class="scene"><div class="sl">'+sc[0]+'</div><div class="st">'+sc[1]+'</div></div>';
+  }).join('');
+
+  // 剖面
+  var html = '';
+  DIMS.forEach(function(dim){
+    var v = s[dim];
+    html += '<div class="prow">'
+      + '<div class="pn">'+DINFO[dim].n+'</div>'
+      + '<div class="pt"><div class="base"></div><div class="mid"></div>'
+      + '<div class="fill" style="width:0%"></div>'
+      + '<div class="dot" style="left:0%"></div></div>'
+      + '<div class="pv">'+v+'</div>'
+      + '</div>';
+    html += '<div class="prow" style="padding-top:0"><div></div><div class="pm">'+DINFO[dim].d+'</div><div></div></div>';
+  });
+  document.getElementById('mProfile').innerHTML = html;
+  setTimeout(function(){
+    document.querySelectorAll('.prow .fill').forEach(function(el, i){
+      el.style.width = s[DIMS[i]] + '%';
+    });
+    document.querySelectorAll('.prow .dot').forEach(function(el, i){
+      el.style.left = s[DIMS[i]] + '%';
+    });
+  }, 60);
+
+  // 两栏
+  document.getElementById('mTwoCol').innerHTML =
+    '<div class="col"><div class="colh"><span class="ch a"></span><span class="ct">你能给的</span></div>'
+    + t.strength.map(function(x,i){ return '<div class="litem"><span class="ln">0'+(i+1)+'</span><span>'+x+'</span></div>'; }).join('')
+    + '</div>'
+    + '<div class="col"><div class="colh"><span class="ch b"></span><span class="ct">你要付的</span></div>'
+    + t.cost.map(function(x,i){ return '<div class="litem"><span class="ln">0'+(i+1)+'</span><span>'+x+'</span></div>'; }).join('')
+    + '</div>';
+
+  // 盲区
+  document.getElementById('mBlind').innerHTML = t.blind.map(function(x){
+    return '<p>'+x+'</p>';
+  }).join('');
+
+  // 合与不合
+  var f = TYPES[t.fit.n], c = TYPES[t.clash.n];
+  document.getElementById('mPair').innerHTML =
+    '<div class="prowx"><div class="pl y">合得来</div><div class="pc"><b>'+f.no+' '+f.name+'</b><span>'+t.fit.why+'</span></div></div>'
+    + '<div class="prowx"><div class="pl n">需要耐心</div><div class="pc"><b>'+c.no+' '+c.name+'</b><span>'+t.clash.why+'</span></div></div>';
+
+  document.getElementById('mAdvice').textContent = t.advice;
+
+  document.getElementById('cAx').innerHTML = s.AX + '<small>/ 100</small>';
+  document.getElementById('cAv').innerHTML = s.AV + '<small>/ 100</small>';
+
+  // 边界提示
+  function bandWord(v){
+    if(v >= 68) return '明显偏高';
+    if(v >= 56) return '偏高';
+    if(v >= 44) return '中等';
+    if(v >= 32) return '偏低';
+    return '明显偏低';
+  }
+  var notes = [];
+  notes.push('你在「靠近需求」上' + bandWord(s.AX) + '，在「独立需求」上' + bandWord(s.AV) + '。这是此刻的读数，不是终身档案。');
+  if(Math.abs(s.AX - 50) <= 6 || Math.abs(s.AV - 50) <= 6){
+    notes.push('你的落点靠近中线，说明你处在两个区带之间——这类人的行为会随对象而变，比测试结果更灵活。');
+  }
+  var flags = validity();
+  if(flags.length){
+    notes.push('另外，' + flags.join('，') + '。结果仅供参考，建议隔一段时间再测一次。');
+  }
+  document.getElementById('cNote').textContent = notes.join(' ');
+
+  // 别人眼里的你
+  var e = (EXT[key] && (EXT[key][VER] || EXT[key].f)) || {l:'—', d:''};
+  document.getElementById('mExt').innerHTML =
+      '<div class="extLabel">别人读你</div>'
+    + '<div class="extWord">' + e.l + '</div>'
+    + '<div class="extDesc">' + e.d + '</div>';
+
+  // 地图
+  document.getElementById('mapBox').innerHTML = buildMap(s);
+
+  // 分享卡预览清空
+  document.getElementById('cardPreview').innerHTML = '';
+
+  applyP(document.getElementById('result'));
+}
+
+function buildMap(s){
+  var W = 400, PAD = 34, IN = W - PAD*2;
+  function px(av){ return PAD + av/100*IN; }
+  function py(ax){ return PAD + (1-ax/100)*IN; }
+
+  var g = '';
+  // 网格
+  for(var i=0;i<=4;i++){
+    var t = PAD + i*IN/4;
+    g += '<line x1="'+t+'" y1="'+PAD+'" x2="'+t+'" y2="'+(W-PAD)+'" stroke="rgba(22,24,26,.09)" stroke-width="1"/>';
+    g += '<line x1="'+PAD+'" y1="'+t+'" x2="'+(W-PAD)+'" y2="'+t+'" stroke="rgba(22,24,26,.09)" stroke-width="1"/>';
+  }
+  // 中轴
+  g += '<line x1="'+px(50)+'" y1="'+PAD+'" x2="'+px(50)+'" y2="'+(W-PAD)+'" stroke="rgba(22,24,26,.2)" stroke-width="1" stroke-dasharray="3 4"/>';
+  g += '<line x1="'+PAD+'" y1="'+py(50)+'" x2="'+(W-PAD)+'" y2="'+py(50)+'" stroke="rgba(22,24,26,.2)" stroke-width="1" stroke-dasharray="3 4"/>';
+  // 外框
+  g += '<rect x="'+PAD+'" y="'+PAD+'" width="'+IN+'" height="'+IN+'" fill="none" stroke="rgba(22,24,26,.3)" stroke-width="1"/>';
+
+  // 象限标签
+  g += '<text x="'+(PAD+8)+'" y="'+(PAD+18)+'" font-size="10.5" letter-spacing="2" fill="rgba(22,24,26,.45)" font-family="PingFang SC,sans-serif">追逐</text>';
+  g += '<text x="'+(W-PAD-8)+'" y="'+(PAD+18)+'" font-size="10.5" letter-spacing="2" fill="rgba(22,24,26,.45)" text-anchor="end" font-family="PingFang SC,sans-serif">拉锯</text>';
+  g += '<text x="'+(PAD+8)+'" y="'+(W-PAD-10)+'" font-size="10.5" letter-spacing="2" fill="rgba(22,24,26,.45)" font-family="PingFang SC,sans-serif">稳定</text>';
+  g += '<text x="'+(W-PAD-8)+'" y="'+(W-PAD-10)+'" font-size="10.5" letter-spacing="2" fill="rgba(22,24,26,.45)" text-anchor="end" font-family="PingFang SC,sans-serif">自守</text>';
+
+  // 12 型标记
+  Object.keys(TYPES).forEach(function(k){
+    var tp = TYPES[k];
+    var x = px(tp.av), y = py(tp.ax);
+    var hot = (tp.no === current.type.no);
+    var col = hot ? '#B4553A' : 'rgba(22,24,26,.3)';
+    g += '<line x1="'+(x-4)+'" y1="'+y+'" x2="'+(x+4)+'" y2="'+y+'" stroke="'+col+'" stroke-width="1"/>';
+    g += '<line x1="'+x+'" y1="'+(y-4)+'" x2="'+x+'" y2="'+(y+4)+'" stroke="'+col+'" stroke-width="1"/>';
+    g += '<text x="'+(x+7)+'" y="'+(y+4)+'" font-size="10" letter-spacing="0.5" fill="'+(hot?'#B4553A':'rgba(22,24,26,.42)')+'" font-family="Georgia,serif">'+tp.no+'</text>';
+  });
+
+  // 你的点
+  var mx = px(s.AV), my = py(s.AX);
+  g += '<circle cx="'+mx+'" cy="'+my+'" r="12" fill="none" stroke="#B4553A" stroke-width="1" opacity=".55"/>';
+  g += '<line x1="'+(mx-17)+'" y1="'+my+'" x2="'+(mx-13)+'" y2="'+my+'" stroke="#B4553A" stroke-width="1"/>';
+  g += '<line x1="'+(mx+13)+'" y1="'+my+'" x2="'+(mx+17)+'" y2="'+my+'" stroke="#B4553A" stroke-width="1"/>';
+  g += '<line x1="'+mx+'" y1="'+(my-17)+'" x2="'+mx+'" y2="'+(my-13)+'" stroke="#B4553A" stroke-width="1"/>';
+  g += '<line x1="'+mx+'" y1="'+(my+13)+'" x2="'+mx+'" y2="'+(my+17)+'" stroke="#B4553A" stroke-width="1"/>';
+  g += '<circle cx="'+mx+'" cy="'+my+'" r="5.5" fill="none" stroke="#F7F4EF" stroke-width="3"/>';
+  g += '<circle cx="'+mx+'" cy="'+my+'" r="3.6" fill="#B4553A"/>';
+
+  return '<svg viewBox="0 0 '+W+' '+W+'" style="width:100%;height:auto;display:block" role="img" aria-label="你的关系坐标图">'+g+'</svg>';
+}
+
+/* =========================================================
+   分享卡
+   ========================================================= */
+function drawCard(){
+  var t = current.type, s = current.score;
+  var W = 1080, H = 1920;
+  var cv = document.createElement('canvas');
+  cv.width = W; cv.height = H;
+  var ctx = cv.getContext('2d');
+
+  var PAPER = '#F7F4EF', INK = '#16181A', CLAY = '#B4553A', IRON = '#6B6E70', OCHRE = '#A0714F';
+  var SERIF = '"Songti SC","STSong","SimSun","Noto Serif CJK SC","Source Han Serif SC","AR PL UMing CN",Georgia,serif';
+  var SANS  = '"PingFang SC","Hiragino Sans GB","Noto Sans CJK SC","Microsoft YaHei",sans-serif';
+
+  ctx.fillStyle = PAPER;
+  ctx.fillRect(0,0,W,H);
+
+  // 顶部等高线（淡）
+  ctx.save();
+  ctx.strokeStyle = 'rgba(160,113,79,.42)';
+  ctx.lineWidth = 1;
+  for(var i=0;i<7;i++){
+    ctx.beginPath();
+    var cx = 930, cy = 58, r = 38 + i*21;
+    for(var k=0;k<=60;k++){
+      var a = k/60*Math.PI*2;
+      var w = 1 + Math.sin(a*3+i*0.6)*0.1 + Math.sin(a*5-i*0.3)*0.06;
+      var x = cx + Math.cos(a)*r*w, y = cy + Math.sin(a)*r*0.85*w;
+      if(k===0) ctx.moveTo(x,y); else ctx.lineTo(x,y);
+    }
+    ctx.closePath(); ctx.stroke();
+  }
+  ctx.restore();
+
+  var M = 90;
+  ctx.fillStyle = IRON;
+  ctx.font = '19px ' + SANS;
+  ctx.fillText('L O V E   T E R R A I N', M, 130);
+
+  ctx.fillStyle = 'rgba(22,24,26,.42)';
+  ctx.font = '17px ' + SANS;
+  ctx.fillText('关系地形测绘 · ' + ((VER === 'm') ? '她视角' : '他视角'), M, 172);
+
+  ctx.strokeStyle = 'rgba(22,24,26,.2)';
+  ctx.lineWidth = 1;
+  ctx.beginPath(); ctx.moveTo(M, 204); ctx.lineTo(W-M, 204); ctx.stroke();
+
+  // 编号
+  ctx.fillStyle = CLAY;
+  ctx.font = '26px Georgia, serif';
+  ctx.fillText('No.' + t.no, M, 300);
+
+  // 名称
+  ctx.fillStyle = INK;
+  ctx.font = '108px ' + SERIF;
+  ctx.fillText(t.name, M, 430);
+
+  // 英文
+  ctx.fillStyle = 'rgba(22,24,26,.34)';
+  ctx.font = '22px Georgia, serif';
+  ctx.fillText(t.en.toUpperCase(), M, 482);
+
+  // tagline
+  ctx.fillStyle = 'rgba(22,24,26,.7)';
+  ctx.font = '38px ' + SERIF;
+  wrapText(ctx, String(t.tag).replace(/\{T\}/g, PV), M, 570, W-M*2, 58);
+
+  // 关键词
+  ctx.font = '22px ' + SANS;
+  var kx = M, ky = 660;
+  t.keys.forEach(function(k){
+    var tw = ctx.measureText(k).width;
+    ctx.strokeStyle = 'rgba(22,24,26,.2)';
+    ctx.lineWidth = 1;
+    ctx.strokeRect(kx, ky-26, tw+44, 46);
+    ctx.fillStyle = 'rgba(22,24,26,.55)';
+    ctx.fillText(k, kx+22, ky+5);
+    kx += tw + 60;
+  });
+
+  // 分隔线
+  ctx.strokeStyle = 'rgba(22,24,26,.2)';
+  ctx.beginPath(); ctx.moveTo(M, 760); ctx.lineTo(W-M, 760); ctx.stroke();
+
+  // 剖面
+  ctx.fillStyle = IRON;
+  ctx.font = '17px ' + SANS;
+  ctx.fillText('剖面 · 七个读数', M, 820);
+
+  var y0 = 880, rh = 76, ax = M + 170, aw = W - M - 60 - ax;
+  DIMS.forEach(function(d, i){
+    var y = y0 + i*rh;
+    ctx.fillStyle = INK;
+    ctx.font = '21px ' + SANS;
+    ctx.fillText(DINFO[d].n, M, y+6);
+
+    ctx.strokeStyle = 'rgba(22,24,26,.18)';
+    ctx.beginPath(); ctx.moveTo(ax, y+2); ctx.lineTo(ax+aw, y+2); ctx.stroke();
+
+    ctx.strokeStyle = INK;
+    ctx.lineWidth = 2;
+    ctx.beginPath(); ctx.moveTo(ax, y+2); ctx.lineTo(ax + aw*(s[d]/100), y+2); ctx.stroke();
+
+    ctx.fillStyle = CLAY;
+    ctx.beginPath(); ctx.arc(ax + aw*(s[d]/100), y+2, 4, 0, Math.PI*2); ctx.fill();
+
+    ctx.fillStyle = 'rgba(22,24,26,.55)';
+    ctx.font = '19px Georgia, serif';
+    ctx.textAlign = 'right';
+    ctx.fillText(String(s[d]), W-M, y+8);
+    ctx.textAlign = 'left';
+  });
+
+  // 底部
+  var by = 1450;
+  ctx.strokeStyle = 'rgba(22,24,26,.2)';
+  ctx.beginPath(); ctx.moveTo(M, by); ctx.lineTo(W-M, by); ctx.stroke();
+
+  ctx.fillStyle = INK;
+  ctx.font = '17px ' + SANS;
+  ctx.fillText('靠近需求 ' + s.AX + '　·　独立需求 ' + s.AV, M, by+52);
+
+  ctx.fillStyle = 'rgba(22,24,26,.45)';
+  ctx.font = '26px ' + SERIF;
+  ctx.fillText('这不是判决，是你的当前位置。', M, by+120);
+
+  // 准星
+  var cx2 = W-M, cy2 = by+150;
+  ctx.strokeStyle = 'rgba(22,24,26,.3)';
+  ctx.lineWidth = 1;
+  ctx.beginPath(); ctx.moveTo(cx2-14, cy2); ctx.lineTo(cx2+14, cy2); ctx.stroke();
+  ctx.beginPath(); ctx.moveTo(cx2, cy2-14); ctx.lineTo(cx2, cy2+14); ctx.stroke();
+
+  // 底部品牌
+  ctx.fillStyle = 'rgba(22,24,26,.3)';
+  ctx.font = '15px ' + SANS;
+  ctx.fillText('爱之地貌 · LOVE TERRAIN', M, H-140);
+
+  return cv;
+}
+
+function wrapText(ctx, text, x, y, maxW, lh){
+  var line = '';
+  var chars = text.split('');
+  var yy = y;
+  for(var i=0;i<chars.length;i++){
+    var test = line + chars[i];
+    if(ctx.measureText(test).width > maxW && line !== ''){
+      ctx.fillText(line, x, yy);
+      line = chars[i];
+      yy += lh;
+    } else {
+      line = test;
+    }
+  }
+  if(line) ctx.fillText(line, x, yy);
+  return yy;
+}
+
+/* =========================================================
+   流程
+   ========================================================= */
+function startQuiz(){
+  var s = load();
+  if(s && s.ver && (s.ver === 'm' || s.ver === 'f') && (VER === '' || s.ver === VER)){
+    VER = s.ver; PV = (VER === 'm') ? '她' : '他';
+    bakeQs();
+  }
+  if(s && s.ans && Object.keys(s.ans).length > 0 && s.i >= 0 && s.i < AQ.length && s.ver === VER){
+    state = s;
+  } else {
+    state = { i:0, ans:{}, ch:[], ver:VER };
+  }
+  show('quiz');
+  renderQ(state.i);
+  save();
+}
+
+function finish(){
+  locked = true;
+  // 通道题未选时给一个默认
+  if(!state.ch || state.ch.length === 0) state.ch = [0];
+  show('computing');
+  animateCompute(function(){
+    var s = compute();
+    renderResult(s);
+    show('result');
+    clearSave();
+    locked = false;
+  });
+}
+
+function animateCompute(cb){
+  var dot = document.getElementById('cmpDot');
+  var trace = document.getElementById('cmpTrace');
+  var txt = document.getElementById('cmpTxt');
+  var t0 = performance.now();
+  var dur = 1300;
+  var pts = [];
+  function step(now){
+    var p = Math.min(1, (now - t0)/dur);
+    var e = 1 - Math.pow(1-p, 3);
+    var y = 20 + (62-20)*e;
+    dot.setAttribute('cy', y.toFixed(1));
+    pts.push([200, y]);
+    trace.setAttribute('d', 'M' + pts.map(function(q){return q[0]+' '+q[1].toFixed(1);}).join(' L'));
+    if(p < 1){
+      requestAnimationFrame(step);
+    } else {
+      txt.textContent = '测绘完成';
+      setTimeout(cb, 420);
+    }
+  }
+  requestAnimationFrame(step);
+}
+
+var startBtnEl = document.getElementById('startBtn');
+
+function updateStartBtn(){
+  if(typeof VER === 'undefined' || !VER){
+    startBtnEl.disabled = true;
+    startBtnEl.querySelector('.lbl').textContent = '先选一个';
+  } else {
+    startBtnEl.disabled = false;
+    var saved = load();
+    var hasProg = saved && saved.ans && Object.keys(saved.ans).length > 0 && saved.ver === VER;
+    startBtnEl.querySelector('.lbl').textContent = hasProg ? '继续上次测绘' : '开始测绘';
+  }
+  document.querySelectorAll('.pickBtn').forEach(function(b){
+    b.classList.toggle('on', b.dataset.v === VER);
+  });
+}
+
+document.querySelectorAll('.pickBtn').forEach(function(b){
+  b.addEventListener('click', function(){
+    var v = b.dataset.v;
+    if(v !== VER){
+      VER = v; PV = (v === 'm') ? '她' : '他';
+      state = { i:0, ans:{}, ch:[], ver:v };
+      bakeQs();
+      clearSave();
+    }
+    updateStartBtn();
+  });
+});
+
+startBtnEl.addEventListener('click', startQuiz);
+
+document.getElementById('againBtn').addEventListener('click', function(){
+  clearSave();
+  state = { i:0, ans:{}, ch:[], ver:VER };
+  show('intro');
+  window.scrollTo(0,0);
+  updateStartBtn();
+});
+document.getElementById('topBtn').addEventListener('click', function(){
+  window.scrollTo({top:0, behavior:'smooth'});
+});
+
+document.getElementById('saveBtn').addEventListener('click', function(){
+  if(!current) return;
+  var cv = drawCard();
+  var url = cv.toDataURL('image/png');
+  var a = document.createElement('a');
+  a.href = url;
+  a.download = 'love-terrain-' + current.type.no + '.png';
+  document.body.appendChild(a);
+  a.click();
+  document.body.removeChild(a);
+  var box = document.getElementById('cardPreview');
+  box.innerHTML = '<div class="cardhint">已生成 1080 × 1920 结果卡。若没有自动下载，长按或右键下面这张图保存。</div><img alt="结果卡" src="'+url+'">';
+});
+
+// 初始状态
+(function(){
+  var s = load();
+  if(s && s.ver && (s.ver === 'm' || s.ver === 'f')){
+    VER = s.ver; PV = (VER === 'm') ? '她' : '他';
+    bakeQs();
+  }
+  updateStartBtn();
+})();
+</script>
+</body>
+</html>
